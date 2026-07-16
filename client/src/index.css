@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-display: "Sora", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Brand palette — indigo marketplace identity with amber commerce accent */
+  --color-surface: #FAFAFA;
+  --color-surface-elevated: #FFFFFF;
+  --color-ink: #14151A;
+  --color-ink-muted: #5B5E6B;
+  --color-border: #E7E7EA;
+
+  --color-primary-50: #EEF0FF;
+  --color-primary-100: #E0E3FF;
+  --color-primary-400: #6D66F1;
+  --color-primary-500: #4F46E5;
+  --color-primary-600: #4038C7;
+  --color-primary-700: #3730A3;
+
+  --color-accent-100: #FEF3E1;
+  --color-accent-400: #F7B84B;
+  --color-accent-500: #F59E0B;
+  --color-accent-600: #C97A05;
+
+  --color-success-500: #16A34A;
+  --color-success-100: #DCFCE7;
+  --color-danger-500: #DC2626;
+  --color-danger-100: #FEE2E2;
+
+  /* Dark mode surfaces */
+  --color-dark-surface: #0B0D12;
+  --color-dark-surface-elevated: #14161D;
+  --color-dark-border: #23262F;
+  --color-dark-ink: #F2F2F4;
+  --color-dark-ink-muted: #94969F;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+  html.dark body {
+    background-color: var(--color-dark-surface);
+    color: var(--color-dark-ink);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+  ::selection {
+    background-color: var(--color-primary-400);
+    color: white;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background-color: color-mix(in srgb, var(--color-surface-elevated) 70%, transparent);
+    backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  }
+  html.dark .glass {
+    background-color: color-mix(in srgb, var(--color-dark-surface-elevated) 65%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-dark-border) 80%, transparent);
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: 9999px;
+  }
+  html.dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-dark-border);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-border) 25%, color-mix(in srgb, var(--color-border) 50%, white) 50%, var(--color-border) 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+html.dark .skeleton {
+  background: linear-gradient(90deg, var(--color-dark-border) 25%, color-mix(in srgb, var(--color-dark-border) 60%, white) 50%, var(--color-dark-border) 75%);
+  background-size: 1000px 100%;
+}
